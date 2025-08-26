@@ -151,7 +151,6 @@ const checkWinner = () => {
 
 // New Game button
 newGameBtn.addEventListener("click", () => {
-    turn0 = true;
     enableBoxes();
     msgContainer.classList.add("hide");
 });

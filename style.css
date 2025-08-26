@@ -1,119 +1,115 @@
-*{
+* {
     margin: 0;
     padding: 0;
-     box-sizing: border-box;
-
+    box-sizing: border-box;
 }
 
-body{
-    background-color: #548687;
+body {
+    background: linear-gradient(135deg, #141e30, #243b55);  /* dark gradient */
     text-align: center;
+    font-family: 'Poppins', sans-serif;
+    color: #fff;
 }
 
-.container{
+/* ✅ Game container */
+.container {
     height: 70vh;
     display: flex;
     justify-content: center;
     align-items: center;
-    gap: 1.5vmin;
 }
 
-/* .game{
-    height: 60vh;
-    width: 60vh;
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    align-items: center;
-    gap: 1.5vmin; */
-   
-/* } */
-
+/* ✅ Game Board */
 .game {
     display: grid;
-    grid-template-columns: repeat(3, 1fr);   /* grid instead of flex */
-    gap: 1.5vmin;
-    width: 60vmin;    /* scales with viewport */
-    height: 60vmin;   /* stays square */
-}
-
-.box{
-    height: 18vh;
-    width: 18vh;
-    border-radius: 1rem;
-    border: none;
-    box-shadow: 0 0 1rem rgba(0,0 , 0, 0.3);
-    font-size: 8vmin;
-    color: #b0413e;
-    background-color: rgba(227, 235, 7, 0.467);
-
-}
-
-#resetBtn{
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2vmin;
+    width: 90vmin;
+    height: 90vmin;
+    max-width: 90vw;
+    max-height: 90vw;
+    margin: auto;
     padding: 1rem;
-    font-size: 1.25rem;
-    background-color: #191913;
-    color: #fff;
     border-radius: 1rem;
-    border: none;
-
+    background: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(6px);
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.5);
 }
 
-#new-btn{
-    padding: 1rem;
-    font-size: 1.25rem;
-    background-color: #191913;
-    color: #fff;
+/* ✅ Each Box */
+.box {
+    aspect-ratio: 1/1;
     border-radius: 1rem;
-    border: none;
-
-}
-
-#msg{
-    color: #ffffff;
-    font-size: 6vmin;
+    border: 2px solid rgba(255, 255, 255, 0.2);
+    background: linear-gradient(135deg, #ffecd2, #fcb69f);
+    box-shadow: 0 0 15px rgba(0, 0, 0, 0.3);
+    font-size: clamp(2rem, 8vmin, 5rem);
     font-weight: bold;
-    text-shadow: 2px 2px 5px #000;
-    background: linear-gradient(90deg, #ff6a00, #ee0979);
+    color: #2c003e;
+    transition: all 0.3s ease-in-out;
+    cursor: pointer;
+}
+
+/* ✅ Hover effect */
+.box:hover {
+    transform: scale(1.1);
+    background: linear-gradient(135deg, #a1c4fd, #c2e9fb);
+}
+
+/* ✅ Message Styling */
+#msg {
+    font-size: clamp(1.5rem, 6vmin, 3rem);
+    font-weight: bold;
+    text-shadow: 0 3px 10px rgba(0, 0, 0, 0.6);
+    margin-top: 2rem;
+    display: inline-block;
     padding: 1rem 2rem;
     border-radius: 1rem;
-    display: inline-block;
+    background: linear-gradient(90deg, #ff6a00, #ee0979);
     animation: popin 0.5s ease-in-out;
 }
 
-.msg-container {
-   height: 30vmin;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    margin-top: 2rem;
+/* ✅ Buttons */
+#resetBtn, #new-btn {
+    padding: 1rem 2rem;
+    font-size: 1.2rem;
+    font-weight: 600;
+    background: linear-gradient(90deg, #00c6ff, #0072ff);
+    color: white;
+    border-radius: 2rem;
+    border: none;
+    margin: 1rem;
+    cursor: pointer;
+    box-shadow: 0 5px 15px rgba(0, 114, 255, 0.4);
+    transition: all 0.3s ease-in-out;
 }
 
-.hide{
-    display: none;
+#resetBtn:hover, #new-btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 20px rgba(0, 114, 255, 0.6);
 }
+
+/* ✅ Pop animation */
 @keyframes popin {
-    0% {
-        transform: scale(0.5);
-        opacity: 0;
-    }
-    100% {
-        transform: scale(1);
-        opacity: 1;
-    }
+    0% { transform: scale(0.5); opacity: 0; }
+    100% { transform: scale(1); opacity: 1; }
 }
-/* ✅ new */
+
+/* ✅ Mobile Tweaks */
 @media (max-width: 600px) {
     .game {
-        width: 90vw;
-        height: 90vw;   /* board fits screen */
-        gap: 2vw;
+        width: 95vw;
+        height: 95vw;
+        gap: 3vw;
     }
     .box {
-        font-size: 12vw;   /* bigger X & O */
+        font-size: 12vw;
     }
     #msg {
         font-size: 8vw;
     }
+    #resetBtn, #new-btn {
+        font-size: 1rem;
+        padding: 0.8rem 1.5rem;
+    }
 }
-
