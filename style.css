@@ -1,6 +1,8 @@
 *{
     margin: 0;
     padding: 0;
+     box-sizing: border-box;
+
 }
 
 body{
@@ -16,15 +18,23 @@ body{
     gap: 1.5vmin;
 }
 
-.game{
+/* .game{
     height: 60vh;
     width: 60vh;
     display: flex;
     flex-wrap: wrap;
     justify-content: center;
     align-items: center;
-    gap: 1.5vmin;
+    gap: 1.5vmin; */
    
+/* } */
+
+.game {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);   /* grid instead of flex */
+    gap: 1.5vmin;
+    width: 60vmin;    /* scales with viewport */
+    height: 60vmin;   /* stays square */
 }
 
 .box{
@@ -92,3 +102,18 @@ body{
         opacity: 1;
     }
 }
+/* ✅ new */
+@media (max-width: 600px) {
+    .game {
+        width: 90vw;
+        height: 90vw;   /* board fits screen */
+        gap: 2vw;
+    }
+    .box {
+        font-size: 12vw;   /* bigger X & O */
+    }
+    #msg {
+        font-size: 8vw;
+    }
+}
+
